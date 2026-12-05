@@ -36,7 +36,7 @@ public class ModKeyBindings {
 
                     if (down && !prevToggleFullbrightDown) {
                         BrightnessState.toggleState();
-                        Minecraft.getInstance().levelRenderer.allChanged();
+                        Minecraft.getInstance().levelExtractor.allChanged();
                     }
                     prevToggleFullbrightDown = down;
                 }

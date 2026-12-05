@@ -5,78 +5,57 @@ import org.daylight.forcefullbright.BrightnessState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(SubmitNodeCollection.class)
 public class SubmitNodeCollectionMixin {
     private static final int FULLBRIGHT = 15728880;
 
-    @ModifyArg(
+    @ModifyVariable(
             method = "submitNameTag",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/feature/NameTagFeatureRenderer$Storage;add(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/Vec3;ILnet/minecraft/network/chat/Component;ZIDLnet/minecraft/client/renderer/state/level/CameraRenderState;)V"
-            ),
-            index = 5
+            at = @At("HEAD"),
+            ordinal = 1,
+            argsOnly = true
     )
     private int forceLightOnNameTag(int lightCoords) {
         return BrightnessState.isEnabled() ? FULLBRIGHT : lightCoords;
     }
 
-    @ModifyArg(
+    @ModifyVariable(
             method = "submitText",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/SubmitNodeStorage$TextSubmit;<init>(Lorg/joml/Matrix4fc;FFLnet/minecraft/util/FormattedCharSequence;ZLnet/minecraft/client/gui/Font$DisplayMode;IIII)V"
-            ),
-            index = 6
+            at = @At("HEAD"),
+            ordinal = 0,
+            argsOnly = true
     )
     private int forceLightOnText(int lightCoords) {
         return BrightnessState.isEnabled() ? FULLBRIGHT : lightCoords;
     }
 
-    @ModifyArg(
+    @ModifyVariable(
             method = "submitModel",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/SubmitNodeStorage$ModelSubmit;<init>(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lnet/minecraft/client/model/Model;Ljava/lang/Object;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V"
-            ),
-            index = 3
+            at = @At("HEAD"),
+            ordinal = 0,
+            argsOnly = true
     )
     private int forceLightOnModel(int lightCoords) {
         return BrightnessState.isEnabled() ? FULLBRIGHT : lightCoords;
     }
 
-    @ModifyArg(
-            method = "submitModelPart",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/SubmitNodeStorage$ModelPartSubmit;<init>(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lnet/minecraft/client/model/geom/ModelPart;IILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ZZILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;I)V"
-            ),
-            index = 2
-    )
-    private int forceLightOnModelPart(int lightCoords) {
-        return BrightnessState.isEnabled() ? FULLBRIGHT : lightCoords;
-    }
-
-    @ModifyArg(
+    @ModifyVariable(
             method = "submitBlockModel",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/SubmitNodeStorage$BlockModelSubmit;<init>(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lnet/minecraft/client/renderer/rendertype/RenderType;Ljava/util/List;[IIII)V"
-            ),
-            index = 4
+            at = @At("HEAD"),
+            ordinal = 0,
+            argsOnly = true
     )
     private int forceLightOnBlockModel(int lightCoords) {
         return BrightnessState.isEnabled() ? FULLBRIGHT : lightCoords;
     }
 
-    @ModifyArg(
+    @ModifyVariable(
             method = "submitItem",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/SubmitNodeStorage$ItemSubmit;<init>(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"
-            ),
-            index = 3
+            at = @At("HEAD"),
+            ordinal = 0,
+            argsOnly = true
     )
     private int forceLightOnItem(int lightCoords) {
         return BrightnessState.isEnabled() ? FULLBRIGHT : lightCoords;

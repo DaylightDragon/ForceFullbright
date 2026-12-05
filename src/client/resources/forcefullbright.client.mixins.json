@@ -5,14 +5,13 @@
   "refmap": "forcefullbright.refmap.json",
   "client": [
     "EntityRenderDispatcherMixin",
-    "EntityRendererMixin",
-    "LevelRendererMixin",
-    "LightEngineMixin"
+    "EntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "mixins": [
+    "LightmapRenderStateExtractorMixin",
     "SubmitNodeCollectionMixin"
   ]
 }

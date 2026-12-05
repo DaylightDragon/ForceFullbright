@@ -24,7 +24,7 @@ public class ForceFullbrightClient implements ClientModInitializer {
             dispatcher.register(ClientCommands.literal("forceFullbright")
                 .executes(context -> {
                     BrightnessState.toggleState();
-                    Minecraft.getInstance().levelRenderer.allChanged();
+                    Minecraft.getInstance().levelExtractor.allChanged();
 
                     Minecraft mc = Minecraft.getInstance();
                     if(mc != null && mc.player != null) mc.player.sendSystemMessage(
